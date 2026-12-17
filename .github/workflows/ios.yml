@@ -1,0 +1,54 @@
+name: Build KOBROS iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '*.json'
+      - '*.js'
+      - '*.ts'
+      - 'index.html'
+      - '.github/workflows/ios.yml'
+      - 'supabase/**'
+permissions:
+  contents: read
+jobs:
+  build-ios-simulator:
+    runs-on: macos-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependencias
+        run: npm install
+      - name: Compilar aplicación web
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Crear proyecto iOS
+        run: npx cap add ios
+      - name: Sincronizar iOS
+        run: npx cap sync ios
+      - name: Compilar app para simulador iPhone
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Empaquetar app de simulador
+        run: |
+          cd build/ios/Build/Products/Debug-iphonesimulator
+          zip -r KOBROS-iOS-Simulator.zip App.app
+      - name: Publicar compilación de simulador
+        uses: actions/upload-artifact@v4
+        with:
+          name: KOBROS-iOS-Simulator
+          path: build/ios/Build/Products/Debug-iphonesimulator/KOBROS-iOS-Simulator.zip
+          if-no-files-found: error
