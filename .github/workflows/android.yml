@@ -12,7 +12,7 @@ on:
       - '.github/workflows/android.yml'
       - 'supabase/**'
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,9 +41,21 @@ jobs:
         run: npx cap sync android
       - name: Compilar APK de prueba
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - name: Publicar APK
+      - name: Guardar APK como artefacto de respaldo
         uses: actions/upload-artifact@v4
         with:
           name: KOBROS-Android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Publicar APK descargable para clientes
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: KOBROS Android
+          body: APK oficial de KOBROS para Android. Descarga e instala en tu celular.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
+          make_latest: true
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
