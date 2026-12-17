@@ -4,8 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#101b35" />
-    <meta name="description" content="KOBROS: tus respaldos personales, privados y sincronizados." />
+    <meta name="description" content="KOBROS: administración de préstamos, clientes y abonos." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KOBROS" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./kobros-icon.svg" />
+    <link rel="apple-touch-icon" href="./kobros-icon.svg" />
     <title>KOBROS</title>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/KOBROS/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/KOBROS/sw.js', { scope: '/KOBROS/' }).catch(console.error);
+        });
+      }
+    </script>
+  </body>
 </html>
