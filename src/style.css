@@ -3,3 +3,34 @@
 @media(max-width:850px){.sidebar{width:75px;padding:18px 8px}.brand{padding:0 8px 25px}.brand>div:last-child,.sidebar nav button:not(.selected){font-size:0}.brand b,.brand small,.sidefoot{display:none}.sidebar nav button{font-size:0;text-align:center;padding:13px 5px}.sidebar nav button span{font-size:20px;width:auto}.sidebar nav button.selected{font-size:0}.main{margin-left:75px;padding:22px 16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
 @media(max-width:520px){.main{padding:15px 12px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:25px}.stats{gap:9px}.stat{padding:14px}.stat b{font-size:16px}.mobilebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:#142743}.sidebar{inset:auto 0 0;width:auto;height:65px;padding:5px 7px;z-index:4}.sidebar .brand,.sidefoot{display:none}.sidebar nav{display:flex;justify-content:space-around;gap:0}.sidebar nav button,.sidebar nav button.selected{font-size:9px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;gap:2px}.sidebar nav button span{font-size:17px}.main{margin:0;padding-bottom:85px}.tablewrap{padding:2px 8px}.panel{padding:15px}}
 @media print{.sidebar,.mobilebar,.primary,.actions,footer{display:none!important}.main{margin:0;padding:0}.panel,.stat{break-inside:avoid}}
+
+
+/* Navegación y controles táctiles: botones legibles y fáciles de pulsar */
+button{min-height:44px}
+.primary{min-height:48px;padding:14px 20px;font-size:14px}
+.primary.small{min-height:48px;padding:13px 18px;font-size:14px}
+.actions button,.textbtn{min-height:42px;padding:10px 13px;font-size:12px}
+.authbox input,.modal input,.modal select,.panel input,.panel textarea{min-height:48px;font-size:15px;padding:14px}
+.modal .primary{min-height:52px;font-size:15px}
+@media(max-width:850px){
+ .sidebar{width:88px;padding:18px 8px}
+ .main{margin-left:88px}
+ .sidebar nav button{min-height:54px}
+ .sidebar nav button span{font-size:23px}
+}
+@media(max-width:520px){
+ .sidebar{inset:auto 0 0;width:100%;height:82px;padding:7px 0 calc(7px + env(safe-area-inset-bottom));overflow:hidden}
+ .sidebar nav{display:flex;justify-content:flex-start;align-items:stretch;gap:4px;overflow-x:auto;overflow-y:hidden;padding:0 8px 3px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ .sidebar nav button,.sidebar nav button.selected{flex:0 0 76px;min-width:76px;min-height:64px;height:64px;font-size:11px!important;line-height:1.15;white-space:normal;text-align:center;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:10px}
+ .sidebar nav button span{display:block;width:auto;font-size:22px;line-height:1}
+ .sidebar nav button.selected{background:#243753;color:#fff}
+ .main{margin:0;padding:15px 12px calc(112px + env(safe-area-inset-bottom))}
+ .welcome{gap:12px}
+ .welcome .primary{width:100%;min-height:52px}
+ .primary,.primary.small{min-height:52px;font-size:15px}
+ .actions{gap:8px}
+ .actions button,.textbtn{min-height:46px;padding:11px 14px;font-size:13px}
+ .modal{padding:24px 18px}
+ .modal .primary{min-height:54px}
+ .mobilebar button{min-height:44px;padding:10px 14px}
+}
