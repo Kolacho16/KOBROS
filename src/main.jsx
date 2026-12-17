@@ -97,3 +97,4 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(<App/>);
+// Rebuild after Supabase publishable-key update.
