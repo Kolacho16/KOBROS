@@ -1,0 +1,48 @@
+name: Publish KOBROS browser test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - '*.json'
+      - '*.js'
+      - 'index.html'
+      - '.github/workflows/preview.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependencias
+        run: npm install
+      - name: Compilar versión web
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Subir versión de prueba
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Publicar versión de prueba
+        id: deployment
+        uses: actions/deploy-pages@v4
