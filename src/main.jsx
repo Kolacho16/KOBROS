@@ -37,6 +37,11 @@ function App() {
   }
   useEffect(() => { loadItems(); }, [session]);
 
+  function toggleAuthMode() {
+    setMode(current => current === 'login' ? 'signup' : 'login');
+    setNotice('');
+  }
+
   async function authenticate(e) {
     e.preventDefault(); setBusy(true); setNotice('');
     try {
@@ -77,9 +82,9 @@ function App() {
       <form onSubmit={authenticate}>
         <label>Correo electrónico<input type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="tucorreo@ejemplo.com"/></label>
         <label>Contraseña<input type="password" autoComplete={mode==='login'?'current-password':'new-password'} minLength="8" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Mínimo 8 caracteres"/></label>
-        <button className="primary" disabled={busy}>{busy?'Un momento…':mode==='login'?'Iniciar sesión':'Crear cuenta'}</button>
+        <button type="submit" className="primary" disabled={busy}>{busy?'Un momento…':mode==='login'?'Iniciar sesión':'Crear cuenta'}</button>
       </form>
-      <button className="switch" onClick={()=>{setMode(mode==='login'?'signup':'login');setNotice('');}}>{mode==='login'?'¿No tienes cuenta? Crear una':'Ya tengo cuenta. Iniciar sesión'}</button>
+      <button type="button" className="switch" onClick={toggleAuthMode} aria-label={mode === 'login' ? 'Cambiar a crear cuenta' : 'Volver a iniciar sesión'}>{mode==='login'?'¿No tienes cuenta? Crear una':'Ya tengo cuenta. Iniciar sesión'}</button>
     </section> : <section className="workspace">
       <div className="welcome"><div><p className="eyebrow">ESPACIO PERSONAL</p><h1>Mis respaldos</h1><p className="muted">{session.user.email}</p></div><div className="secure">● Sincronizado</div></div>
       <form className="backup-form" onSubmit={saveBackup}><h2>Nuevo respaldo</h2><label>Título<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Ej. Información importante" maxLength="90"/></label><label>Contenido<textarea value={body} onChange={e=>setBody(e.target.value)} rows="4" placeholder="Escribe la información que deseas guardar…"/></label><button className="primary" disabled={busy}>{busy?'Guardando…':'Guardar respaldo'}</button></form>
