@@ -75,7 +75,7 @@ begin
  v_start:=now();
  insert into public.kobros_premium_subscriptions(user_id,status,starts_at,expires_at)
  values(p_user_id,'active',v_start,v_start+make_interval(days=>p_days))
- on conflict(user_id) do update set status='active',starts_at=excluded.starts_at,expires_at=excluded.expires_at;
+ on conflict(user_id) do update set status='active',starts_at=excluded.starts_at,expires_at=excluded.expires_at,updated_at=now();
  v_expiry:=v_start+make_interval(days=>p_days);
  if p_request_id is not null then
   update public.kobros_premium_requests set status='approved',reviewed_at=now(),reviewed_by=auth.uid()
@@ -99,11 +99,10 @@ grant execute on function public.kobros_admin_list_requests() to authenticated;
 grant execute on function public.kobros_admin_activate_premium(uuid,integer,uuid) to authenticated;
 grant execute on function public.kobros_admin_reject_request(uuid) to authenticated;
 
--- IMPORTANTE: reemplaza el correo por el correo exacto con el que entras a KOBROS.
--- Ejecuta esta instrucción después de reemplazarlo para otorgarte el rol administrador:
--- insert into public.kobros_admins(user_id)
--- select id from auth.users where lower(email)=lower('TU_CORREO_DE_KOBROS')
--- on conflict(user_id) do nothing;
+-- Administrador principal de KOBROS. Debe existir previamente en Auth de Supabase.
+insert into public.kobros_admins(user_id)
+select id from auth.users where lower(email)=lower('akiriguya@gmail.com')
+on conflict(user_id) do nothing;
 
 -- El vencimiento es efectivo aunque no se ejecute un proceso programado:
 -- KOBROS considera activo Premium solo cuando status='active' Y expires_at > now().
