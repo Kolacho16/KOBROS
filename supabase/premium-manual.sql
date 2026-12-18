@@ -1,4 +1,15 @@
 -- KOBROS Premium manual: ejecutar una sola vez en Supabase SQL Editor.
+create table if not exists public.kobros_premium_subscriptions (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ status text not null default 'inactive' check (status in ('active','inactive','expired')),
+ starts_at timestamptz,
+ expires_at timestamptz,
+ updated_at timestamptz not null default now()
+);
+alter table public.kobros_premium_subscriptions enable row level security;
+drop policy if exists kobros_premium_subscriptions_select_own on public.kobros_premium_subscriptions;
+create policy kobros_premium_subscriptions_select_own on public.kobros_premium_subscriptions for select to authenticated using (auth.uid()=user_id);
+
 create table if not exists public.kobros_premium_requests (
  id uuid primary key default gen_random_uuid(),
  user_id uuid not null references auth.users(id) on delete cascade,
