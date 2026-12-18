@@ -133,3 +133,30 @@ footer{letter-spacing:.2px}
  .modal{border-radius:22px 22px 0 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Firma de marca y acabado app premium */
+.app::after,.authscreen::after{
+ content:"KOLACHO";
+ position:fixed;
+ right:18px;
+ bottom:14px;
+ z-index:1;
+ pointer-events:none;
+ user-select:none;
+ color:#159b70;
+ opacity:.16;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:3px;
+ transform:rotate(-7deg);
+ text-shadow:0 1px 0 #fff;
+}
+.main{position:relative;z-index:1}
+button{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button:focus-visible{outline:3px solid #49c69788;outline-offset:2px}
+button:active{filter:brightness(.96)}
+@media(max-width:520px){
+ .app::after{right:14px;bottom:101px;font-size:10px;opacity:.2}
+ .authscreen::after{right:14px;bottom:14px}
+}
