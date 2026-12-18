@@ -335,3 +335,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .app::after,.authscreen::after{content:none!important;display:none!important}
 .kolacho-watermark{position:fixed!important;right:14px!important;bottom:14px!important;left:auto!important;top:auto!important;z-index:20!important;display:block!important;pointer-events:none!important;user-select:none!important;color:#087f68!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:13px!important;font-weight:900!important;letter-spacing:1.8px!important;line-height:1!important;opacity:.72!important;text-shadow:0 1px 2px #fff,0 0 5px #fff!important}
 @media(max-width:520px){.kolacho-watermark{right:12px!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;font-size:12px!important;opacity:.82!important}}
+
+
+/* KOBROS PREMIUM · página de presentación y recordatorios */
+.premium-hero{position:relative;overflow:hidden;padding:28px;border:1px solid #c9e9df;border-radius:22px;background:radial-gradient(circle at 88% 10%,#5bd6b52b,transparent 30%),linear-gradient(130deg,#0c2038,#123d55 58%,#087b70);color:#fff;box-shadow:0 16px 38px #123b5420;margin-bottom:18px}
+.premium-crown{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff0b8,#e6b84d);color:#5d4310;font-size:28px;font-weight:900;box-shadow:0 8px 22px #e6b84d35}
+.premium-hero .eyebrow{color:#8ce9c8;margin-top:18px}
+.premium-hero h2{font-size:clamp(24px,3vw,34px);margin:8px 0;color:#fff;letter-spacing:-.8px}
+.premium-hero p:not(.eyebrow){max-width:640px;color:#d5e9ee;line-height:1.6}
+.premium-price{display:flex;align-items:baseline;gap:9px;margin:20px 0 10px}
+.premium-price strong{font-size:36px;letter-spacing:-1px;color:#a6f3d2}
+.premium-price span{font-size:13px;color:#d5e9ee}
+.premium-status{display:inline-flex;padding:7px 10px;border:1px solid #ffffff35;border-radius:999px;color:#e3f5ee;font-size:10px;font-weight:900;letter-spacing:1px}
+.premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.premium-panel{border-color:#b9e7d6;box-shadow:0 10px 28px #188b6810}
+.premium-list{padding-left:20px;margin:14px 0 20px;color:#42566d;line-height:2}
+.premium-list li::marker{color:#20a879}
+.premium-cta{width:100%;min-height:48px}
+.premium-cta:disabled{opacity:.72;cursor:not-allowed;filter:saturate(.65);transform:none;box-shadow:none}
+.premium-footnote,.premium-disclaimer{display:block;color:#8492a6;font-size:11px;line-height:1.55;margin-top:12px}
+.premium-count{min-width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e6f8ef;color:#12835f;font-weight:900}
+.premium-reminder small{display:block;color:#7c8da0;margin-top:5px}
+.premium-reminder strong{color:#0b8765;white-space:nowrap}
+.premium-disclaimer{margin:12px 3px 24px}
+@media(max-width:650px){.premium-grid{grid-template-columns:1fr}.premium-hero{padding:22px}.premium-price strong{font-size:32px}}
