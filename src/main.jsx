@@ -7,7 +7,7 @@ const url=import.meta.env.VITE_SUPABASE_URL||'';
 const key=import.meta.env.VITE_SUPABASE_ANON_KEY||'';
 const db=url&&key?createClient(url,key):null;
 const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(n)||0);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const modules=[['inicio','⌂','Inicio'],['corte','◷','Corte del día'],['clientes','♙','Clientes'],['prestamos','▤','Préstamos activos'],['terminados','✓','Terminados'],['pagos','↗','Pagos y abonos'],['cartera','▣','Cartera'],['vencidas','!','Cuotas vencidas'],['cobranza','◴','Cobranza'],['cuotas','▦','Plan de cuotas'],['reportes','▥','Estadísticas'],['recibos','▤','Recibos'],['historial','◴','Historial'],['respaldos','☁','Respaldos']];
 function App(){
  const [session,setSession]=useState(null),[mode,setMode]=useState('login'),[email,setEmail]=useState(()=>{try{return localStorage.getItem('kobros_remember_email')||''}catch{return ''}}),[password,setPassword]=useState(''),[remember,setRemember]=useState(()=>{try{return localStorage.getItem('kobros_remember_login')!=='false'}catch{return true}}),[page,setPage]=useState('inicio');
