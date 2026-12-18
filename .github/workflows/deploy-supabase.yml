@@ -31,3 +31,16 @@ jobs:
         run: supabase functions deploy wompi-webhook --project-ref uvstailyaqwpckqrqmvy --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+
+      - name: Apply KOBROS Premium database migration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          SQL="$(cat supabase/migrations/20261218_kobros_premium.sql)"
+          BODY="$(jq -n --arg query "$SQL" '{query: $query, read_only: false}')"
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --url "https://api.supabase.com/v1/projects/uvstailyaqwpckqrqmvy/database/query" \
+            --header "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data "$BODY"
