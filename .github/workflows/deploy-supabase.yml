@@ -46,13 +46,16 @@ jobs:
             --data "$BODY"
 
       - name: Configure Wompi secrets in Supabase when supplied
-        if: ${{ secrets.WOMPI_PUBLIC_KEY != '' && secrets.WOMPI_INTEGRITY_SECRET != '' && secrets.WOMPI_EVENTS_SECRET != '' }}
         env:
           WOMPI_PUBLIC_KEY: ${{ secrets.WOMPI_PUBLIC_KEY }}
           WOMPI_INTEGRITY_SECRET: ${{ secrets.WOMPI_INTEGRITY_SECRET }}
           WOMPI_EVENTS_SECRET: ${{ secrets.WOMPI_EVENTS_SECRET }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
+          if [ -z "$WOMPI_PUBLIC_KEY" ] || [ -z "$WOMPI_INTEGRITY_SECRET" ] || [ -z "$WOMPI_EVENTS_SECRET" ]; then
+            echo "Wompi credentials are not present in repository secrets; skipping secure configuration."
+            exit 0
+          fi
           umask 077
           printf 'WOMPI_PUBLIC_KEY=%s\nWOMPI_INTEGRITY_SECRET=%s\nWOMPI_EVENTS_SECRET=%s\nKOBROS_RETURN_URL=https://kolacho16.github.io/KOBROS/\n' \
             "$WOMPI_PUBLIC_KEY" "$WOMPI_INTEGRITY_SECRET" "$WOMPI_EVENTS_SECRET" > .wompi-secrets.env
