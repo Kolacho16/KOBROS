@@ -26,36 +26,17 @@ Deno.serve(async (req) => {
     if (!equal(expected, checksum.toUpperCase())) return new Response("invalid signature", { status: 401 });
 
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const { data: payment, error } = await admin.from("kobros_premium_payments")
-      .select("*").eq("reference", tx.reference).maybeSingle();
-    if (error) throw error;
-    if (!payment) return new Response("unknown reference", { status: 404 });
+    const expectedStatus = ["APPROVED", "DECLINED", "VOIDED", "ERROR", "PENDING"].includes(tx.status) ? tx.status : null;
+    if (!expectedStatus) return new Response("unsupported status", { status: 400 });
 
-    const expectedStatus = ["APPROVED", "DECLINED", "VOIDED", "ERROR"].includes(tx.status) ? tx.status : "PENDING";
-    if (Number(tx.amount_in_cents) !== payment.amount_in_cents || tx.currency !== "COP") return new Response("amount mismatch", { status: 400 });
-    // Claim the transition atomically: duplicate or concurrent Wompi events
-    // must not extend the same subscription more than once.
-    const { data: claimedPayment, error: updateError } = await admin.from("kobros_premium_payments")
-      .update({ status: expectedStatus, transaction_id: tx.id, updated_at: new Date().toISOString() })
-      .eq("id", payment.id)
-      .neq("status", "APPROVED")
-      .select("id")
-      .maybeSingle();
-    if (updateError) throw updateError;
-
-    if (expectedStatus === "APPROVED" && claimedPayment) {
-      const { data: current } = await admin.from("kobros_premium_subscriptions").select("*").eq("user_id", payment.user_id).maybeSingle();
-      const now = new Date();
-      const existingExpiry = current?.expires_at ? new Date(current.expires_at) : now;
-      const start = existingExpiry > now ? existingExpiry : now;
-      const expires = new Date(start.getTime() + 30 * 24 * 60 * 60 * 1000);
-      const { error: subError } = await admin.from("kobros_premium_subscriptions").upsert({
-        user_id: payment.user_id, status: "active",
-        starts_at: current?.starts_at && existingExpiry > now ? current.starts_at : now.toISOString(),
-        expires_at: expires.toISOString(), updated_at: now.toISOString()
-      });
-      if (subError) throw subError;
-    }
+    const { error: applyError } = await admin.rpc("apply_kobros_wompi_event", {
+      p_reference: tx.reference,
+      p_transaction_id: String(tx.id),
+      p_status: expectedStatus,
+      p_amount_in_cents: Number(tx.amount_in_cents),
+      p_currency: String(tx.currency),
+    });
+    if (applyError) throw applyError;
     return new Response("ok", { status: 200 });
   } catch (e) {
     console.error(e);
