@@ -299,3 +299,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .stat,.panel,.sidebar nav button,.primary{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
  .stat:hover{transform:translateY(-2px)}
 }
+
+/* Marca de agua personal Kolacho: discreta, visible y siempre en una esquina */
+.app::after{
+ content:"Kolacho";
+ position:fixed;
+ right:14px;
+ bottom:14px;
+ left:auto;
+ top:auto;
+ z-index:3;
+ pointer-events:none;
+ user-select:none;
+ color:#087f68;
+ font-family:'DM Sans',system-ui,sans-serif;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:1.8px;
+ opacity:.22;
+ transform:none;
+ text-shadow:0 1px 0 #fff;
+}
+@media(max-width:520px){
+ .app::after{
+  right:12px;
+  bottom:calc(98px + env(safe-area-inset-bottom,0px));
+  font-size:10px;
+  letter-spacing:1.4px;
+  opacity:.24;
+ }
+}
