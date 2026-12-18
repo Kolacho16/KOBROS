@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
       .eq("id", payment.id);
     if (updateError) throw updateError;
 
-    if (expectedStatus === "APPROVED") {
+    if (expectedStatus === "APPROVED" && payment.status !== "APPROVED") {
       const { data: current } = await admin.from("kobros_premium_subscriptions").select("*").eq("user_id", payment.user_id).maybeSingle();
       const now = new Date();
       const existingExpiry = current?.expires_at ? new Date(current.expires_at) : now;
