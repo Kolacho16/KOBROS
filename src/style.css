@@ -359,3 +359,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .premium-reminder strong{color:#0b8765;white-space:nowrap}
 .premium-disclaimer{margin:12px 3px 24px}
 @media(max-width:650px){.premium-grid{grid-template-columns:1fr}.premium-hero{padding:22px}.premium-price strong{font-size:32px}}
+
+/* Acceso directo a Premium en la cabecera móvil */
+.mobile-premium-button{display:none;border:1px solid #bfe9d5!important;background:linear-gradient(120deg,#e8fff3,#fff7df)!important;color:#137956!important;border-radius:9px!important;padding:9px 11px!important;font-size:11px!important;font-weight:900!important;white-space:nowrap;cursor:pointer}
+@media(max-width:520px){.mobile-premium-button{display:block!important;min-height:42px!important;padding:7px 9px!important;font-size:10px!important}.mobilebar{gap:5px!important}.mobilebar .mobile-stats-button{padding:7px 8px!important}}
