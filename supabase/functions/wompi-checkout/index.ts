@@ -16,6 +16,8 @@ Deno.serve(async (req) => {
     const publicKey = Deno.env.get("WOMPI_PUBLIC_KEY")!;
     const integritySecret = Deno.env.get("WOMPI_INTEGRITY_SECRET")!;
     const returnUrl = Deno.env.get("KOBROS_RETURN_URL") || "https://kolacho16.github.io/KOBROS/";
+    if (!publicKey || !integritySecret) throw new Error("Falta configurar WOMPI_PUBLIC_KEY y WOMPI_INTEGRITY_SECRET en los secretos de Supabase.");
+    if (!supabaseUrl || !anonKey || !serviceKey) throw new Error("La función de pagos no tiene toda la configuración de Supabase.");
     const auth = req.headers.get("Authorization");
     if (!auth) return new Response(JSON.stringify({ error: "No autenticado" }), { status: 401, headers: { ...cors, "Content-Type": "application/json" } });
 
