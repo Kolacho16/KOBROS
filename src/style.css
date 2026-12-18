@@ -329,3 +329,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   opacity:.24;
  }
 }
+
+
+/* Marca de agua real, independiente del contenido y visible en todas las pantallas */
+.app::after,.authscreen::after{content:none!important;display:none!important}
+.kolacho-watermark{position:fixed!important;right:14px!important;bottom:14px!important;left:auto!important;top:auto!important;z-index:20!important;display:block!important;pointer-events:none!important;user-select:none!important;color:#087f68!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:13px!important;font-weight:900!important;letter-spacing:1.8px!important;line-height:1!important;opacity:.72!important;text-shadow:0 1px 2px #fff,0 0 5px #fff!important}
+@media(max-width:520px){.kolacho-watermark{right:12px!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;font-size:12px!important;opacity:.82!important}}
