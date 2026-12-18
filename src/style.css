@@ -198,3 +198,104 @@ button:active{filter:brightness(.96)}
 /* Marca de agua KOLACHO discreta en una esquina */
 .app::after{content:"KOLACHO";position:fixed;right:12px;bottom:12px;left:auto;top:auto;z-index:3;pointer-events:none;color:#159b70;font-size:8px;font-weight:900;letter-spacing:1.5px;opacity:.16;transform:none;text-shadow:none}
 @media(max-width:520px){.app::after{right:10px;bottom:calc(96px + env(safe-area-inset-bottom, 0px));font-size:7px;letter-spacing:1.2px;opacity:.16;transform:none}}
+
+
+/* KOBROS FUTURE UI · edición tecnológica */
+:root{
+ --ink:#10243d;--mint:#36d6a0;--cyan:#42c9e8;--muted:#71839a;
+ --line:#dce7f1;--surface:#ffffff;
+}
+body{background:#edf3f8}
+.app{
+ background:
+  radial-gradient(ellipse at 88% 4%,#bcefe0 0,transparent 27%),
+  radial-gradient(ellipse at 12% 42%,#d8eaff 0,transparent 30%),
+  linear-gradient(145deg,#f5f8fc 0%,#edf3f8 55%,#f2faf7 100%);
+}
+.sidebar{
+ background:linear-gradient(165deg,#08182d 0%,#102b49 58%,#0b243c 100%);
+ border-right:1px solid #5edbb333;
+ box-shadow:10px 0 38px #09213b24;
+}
+.logo{
+ background:linear-gradient(145deg,#a8ffe0,#36d6a0 58%,#23a9a0);
+ color:#062b2a;border:1px solid #baffdf;
+ box-shadow:0 0 0 5px #42d6a018,0 8px 24px #26bb9440;
+}
+.brand b{letter-spacing:2.8px}
+.sidebar nav button{
+ border-radius:12px;padding:13px 12px;
+ color:#b7c9da;border:1px solid transparent;
+}
+.sidebar nav button span{color:#79dcb8}
+.sidebar nav button.selected{
+ background:linear-gradient(105deg,#1c4562,#153650);
+ border-color:#55d9ad55;
+ box-shadow:inset 3px 0 #4ce0ad,0 5px 18px #06182b55;
+}
+.sidebar nav button.selected span{color:#75f0c1}
+.main{background-image:linear-gradient(#6e91aa0a 1px,transparent 1px),linear-gradient(90deg,#6e91aa0a 1px,transparent 1px);background-size:34px 34px}
+.welcome{position:relative;padding:12px 0 18px;border-bottom:1px solid #d7e3ed}
+.welcome h1{color:#0e2945;font-weight:800;letter-spacing:-1.3px}
+.eyebrow{display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:19px;height:2px;background:linear-gradient(90deg,#35c997,#43cbe7);border-radius:4px}
+.primary{
+ background:linear-gradient(115deg,#0f2e4b,#17496a 58%,#087d72);
+ border:1px solid #3b9f9a;box-shadow:0 7px 20px #0c53632a, inset 0 1px #ffffff20;
+ letter-spacing:.1px;
+}
+.primary:hover{box-shadow:0 10px 26px #0c536344,0 0 0 3px #43d5ad20}
+.stat,.panel{
+ background:linear-gradient(145deg,#ffffff 0%,#fbfdff 70%,#f4fbf9 100%);
+ border:1px solid #dce7ef;border-radius:17px;
+ box-shadow:0 8px 24px #163b570d,0 1px 2px #163b5709;
+}
+.stat{padding:20px;isolation:isolate}
+.stat:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 4px 4px 0;background:linear-gradient(#39d7a0,#42c5e5)}
+.stat:after{background:radial-gradient(circle,#43d6b01b,transparent 70%);width:120px;height:120px;right:-32px;top:-42px;z-index:-1}
+.stat span{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#e1fff2,#dff5ff);color:#078c78;box-shadow:inset 0 0 0 1px #c3eee1}
+.stat small{font-weight:700;letter-spacing:.25px;color:#71849a}
+.stat b{font-size:clamp(17px,1.6vw,22px);color:#102c49}
+.panel h2{display:flex;align-items:center;gap:9px;color:#122e4b}
+.panel h2:before{content:"";width:5px;height:17px;border-radius:5px;background:linear-gradient(#35d39b,#42c5e8)}
+.line{border-bottom:1px solid #e8eff5}
+.tablewrap{border:1px solid #e1eaf1;background:#fff}
+table th{background:#f4f8fb;color:#6d8298;letter-spacing:.8px}
+table td,table th{border-bottom:1px solid #eaf0f5}
+table tbody tr:hover{background:#effaf6}
+.tag{border:1px solid #f1dfb4}
+.tag.red{border-color:#f4d3d3}
+.mobilebar{
+ background:linear-gradient(110deg,#fff,#f4fbfa);
+ border:1px solid #dce9ed;
+ box-shadow:0 8px 24px #163b5710;
+}
+.mobile-brand b{color:#102d49;letter-spacing:2px}
+.mobile-stats-button{background:linear-gradient(120deg,#e5fff2,#e4f7ff)!important;border-color:#b4e8d8!important;box-shadow:inset 0 1px #fff}
+.authscreen{
+ background:radial-gradient(ellipse at 80% 10%,#b9f1df 0,transparent 34%),radial-gradient(ellipse at 10% 90%,#cfe6ff 0,transparent 36%),#edf3f8;
+}
+.authbox{border:1px solid #d9e8ee;box-shadow:0 25px 80px #12395720}
+.authbox .logo{margin-bottom:25px}
+.modal{border:1px solid #d6e7eb;box-shadow:0 25px 90px #061b3240}
+.schedule-preview{box-shadow:inset 0 1px #fff}
+.notice{box-shadow:0 5px 18px #9c75200d}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #43d5ad55;outline-offset:2px}
+@media(max-width:850px){
+ .sidebar{background:linear-gradient(180deg,#08182d,#102b49);border-right:1px solid #55d9ad33}
+}
+@media(max-width:520px){
+ .sidebar{background:linear-gradient(180deg,#0b2038,#07182b);border:1px solid #55d9ad33;box-shadow:0 -9px 28px #09213b2b}
+ .sidebar nav button.selected{background:linear-gradient(145deg,#1b4963,#12334e);box-shadow:inset 0 2px #65e6b5,0 5px 14px #0003}
+ .main{background-size:28px 28px}
+ .welcome{padding-top:7px}
+ .stat{padding:14px 12px 14px 15px}
+ .stat small{font-size:11px}
+ .stat b{font-size:16px}
+ .panel{box-shadow:0 6px 18px #163b570d}
+ .mobilebar{border-radius:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stat,.panel,.sidebar nav button,.primary{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+ .stat:hover{transform:translateY(-2px)}
+}
