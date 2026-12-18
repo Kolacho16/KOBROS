@@ -33,12 +33,17 @@ Deno.serve(async (req) => {
 
     const expectedStatus = ["APPROVED", "DECLINED", "VOIDED", "ERROR"].includes(tx.status) ? tx.status : "PENDING";
     if (Number(tx.amount_in_cents) !== payment.amount_in_cents || tx.currency !== "COP") return new Response("amount mismatch", { status: 400 });
-    const { error: updateError } = await admin.from("kobros_premium_payments")
+    // Claim the transition atomically: duplicate or concurrent Wompi events
+    // must not extend the same subscription more than once.
+    const { data: claimedPayment, error: updateError } = await admin.from("kobros_premium_payments")
       .update({ status: expectedStatus, transaction_id: tx.id, updated_at: new Date().toISOString() })
-      .eq("id", payment.id);
+      .eq("id", payment.id)
+      .neq("status", "APPROVED")
+      .select("id")
+      .maybeSingle();
     if (updateError) throw updateError;
 
-    if (expectedStatus === "APPROVED" && payment.status !== "APPROVED") {
+    if (expectedStatus === "APPROVED" && claimedPayment) {
       const { data: current } = await admin.from("kobros_premium_subscriptions").select("*").eq("user_id", payment.user_id).maybeSingle();
       const now = new Date();
       const existingExpiry = current?.expires_at ? new Date(current.expires_at) : now;
