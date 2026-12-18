@@ -1,0 +1,7 @@
+project_id = "uvstailyaqwpckqrqmvy"
+
+[functions.wompi-checkout]
+verify_jwt = true
+
+[functions.wompi-webhook]
+verify_jwt = false
