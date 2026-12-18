@@ -16,7 +16,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: kobros-pages
   cancel-in-progress: true
 jobs:
   build:
