@@ -194,3 +194,7 @@ button:active{filter:brightness(.96)}
 
 .mobile-stats-button{border:1px solid #bfe9d5!important;background:#e9f8f0!important;color:#147b5b!important;border-radius:9px!important;padding:9px 11px!important;font-size:11px!important;font-weight:900!important;white-space:nowrap}
 @media(max-width:520px){.mobile-stats-button{display:block!important;min-height:42px!important;padding:7px 9px!important;font-size:10px!important}.mobilebar{gap:6px!important}.kolacho-stamp{display:none!important}}
+
+/* Marca de agua KOLACHO discreta en una esquina */
+.app::after{content:"KOLACHO";position:fixed;right:12px;bottom:12px;left:auto;top:auto;z-index:3;pointer-events:none;color:#159b70;font-size:8px;font-weight:900;letter-spacing:1.5px;opacity:.16;transform:none;text-shadow:none}
+@media(max-width:520px){.app::after{right:10px;bottom:calc(96px + env(safe-area-inset-bottom, 0px));font-size:7px;letter-spacing:1.2px;opacity:.16;transform:none}}
