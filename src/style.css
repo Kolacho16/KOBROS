@@ -191,3 +191,6 @@ button:active{filter:brightness(.96)}
 @media(min-width:521px){
  .app:after{content:"KOLACHO";position:fixed;right:24px;bottom:18px;z-index:3;pointer-events:none;color:#159b70;font-size:13px;font-weight:1000;letter-spacing:4px;opacity:.24;transform:rotate(-8deg);text-shadow:0 1px #fff}
 }
+
+.mobile-stats-button{border:1px solid #bfe9d5!important;background:#e9f8f0!important;color:#147b5b!important;border-radius:9px!important;padding:9px 11px!important;font-size:11px!important;font-weight:900!important;white-space:nowrap}
+@media(max-width:520px){.mobile-stats-button{display:block!important;min-height:42px!important;padding:7px 9px!important;font-size:10px!important}.mobilebar{gap:6px!important}.kolacho-stamp{display:none!important}}
