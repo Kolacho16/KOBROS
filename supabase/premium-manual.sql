@@ -106,3 +106,26 @@ on conflict(user_id) do nothing;
 
 -- El vencimiento es efectivo aunque no se ejecute un proceso programado:
 -- KOBROS considera activo Premium solo cuando status='active' Y expires_at > now().
+
+ 
+-- Premium permanente para el administrador principal.
+insert into public.kobros_admins(user_id)
+select id from auth.users
+where lower(email)=lower('akiriguya@gmail.com')
+on conflict(user_id) do nothing;
+
+create or replace function public.kobros_has_premium()
+returns boolean language sql stable security definer set search_path=public
+as $$
+ select
+   exists(select 1 from public.kobros_admins where user_id=auth.uid())
+   or exists(
+     select 1 from public.kobros_premium_subscriptions
+     where user_id=auth.uid()
+       and status='active'
+       and expires_at>now()
+   );
+$$;
+
+revoke all on function public.kobros_has_premium() from public, anon;
+grant execute on function public.kobros_has_premium() to authenticated;
