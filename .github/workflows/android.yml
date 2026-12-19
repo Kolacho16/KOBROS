@@ -35,6 +35,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_BUILD_SHA: ${{ github.sha }}
       - name: Crear proyecto Android
         run: npx cap add android
       - name: Sincronizar Android
@@ -52,7 +53,10 @@ jobs:
         with:
           tag_name: android-latest
           name: KOBROS Android
-          body: APK oficial de KOBROS para Android. Descarga e instala en tu celular.
+          body: |
+            APK oficial de KOBROS para Android. Descarga e instala en tu celular.
+            KOBROS_BUILD_SHA=${{ github.sha }}
+            Compilación: ${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
           overwrite_files: true
           make_latest: true
