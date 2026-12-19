@@ -363,3 +363,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* Acceso directo a Premium en la cabecera móvil */
 .mobile-premium-button{display:none;border:1px solid #bfe9d5!important;background:linear-gradient(120deg,#e8fff3,#fff7df)!important;color:#137956!important;border-radius:9px!important;padding:9px 11px!important;font-size:11px!important;font-weight:900!important;white-space:nowrap;cursor:pointer}
 @media(max-width:520px){.mobile-premium-button{display:block!important;min-height:42px!important;padding:7px 9px!important;font-size:10px!important}.mobilebar{gap:5px!important}.mobilebar .mobile-stats-button{padding:7px 8px!important}}
+
+
+/* Actualización obligatoria de KOBROS Android */
+.update-overlay{z-index:99999!important;background:rgba(5,17,31,.82)!important;backdrop-filter:blur(7px);padding:20px}
+.update-modal{width:min(100%,440px);padding:30px 24px;border:1px solid #bcebd8;border-radius:22px;background:linear-gradient(145deg,#fff,#f2fbf7);box-shadow:0 28px 90px #0006;text-align:center;color:#18334b}
+.update-modal .eyebrow{justify-content:center;color:#168767;font-size:10px;font-weight:900;letter-spacing:1.2px}
+.update-modal h2{margin:12px 0;color:#102c49;font-size:25px;line-height:1.15}
+.update-modal p{color:#63758a;line-height:1.55}
+.update-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(145deg,#dfffee,#dff2ff);color:#07886d;font-size:34px;font-weight:900}
+.update-modal>small{display:block;margin:12px 0;color:#168767;font-weight:800}
+.update-button{display:block;margin-top:20px;padding:14px 18px;border-radius:12px;color:#fff;text-decoration:none;font-weight:900}
+.update-note{font-size:11px!important;margin:14px 0 0!important}
