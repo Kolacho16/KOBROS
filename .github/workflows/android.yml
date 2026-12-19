@@ -31,15 +31,35 @@ jobs:
       - name: Instalar dependencias
         run: npm install
       - name: Compilar aplicación web
-        run: npm run build
+        shell: bash
+        run: |
+          set +e
+          npm run build 2>&1 | tee build-output.txt
+          result=${PIPESTATUS[0]}
+          echo "BUILD_EXIT_CODE=$result" >> build-output.txt
+          exit $result
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_BUILD_SHA: ${{ github.sha }}
+      - name: Guardar registro si falla la compilación web
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build-output.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Android build diagnostic output"
+            git push
+          fi
       - name: Crear proyecto Android
         run: npx cap add android
       - name: Sincronizar Android
         run: npx cap sync android
+      - name: Fijar versión Android
+        run: |
+          sed -i 's/versionCode 1/versionCode 2/' android/app/build.gradle
+          sed -i 's/versionName "1.0.0"/versionName "1.0.1"/' android/app/build.gradle
       - name: Compilar APK de prueba
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Guardar APK como artefacto de respaldo
