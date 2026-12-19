@@ -1,0 +1,31 @@
+
+> kobros@1.0.0 build
+> vite build
+
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+[32m✓[39m 0 modules transformed.
+[31m✗[39m Build failed in 59ms
+[31merror during build:
+[31m[vite:build-html] Transform failed with 1 error:
+/home/runner/work/KOBROS/KOBROS/src/main.jsx:109:3724: ERROR: Expected "}" but found "className"[31m
+file: [36m/home/runner/work/KOBROS/KOBROS/src/main.jsx:109:3724 (/home/runner/work/KOBROS/KOBROS/index.html)[31m
+[33m
+[33mExpected "}" but found "className"[33m
+107 |    const upcomingCount=reminderItems.length-overdueCount;
+108 |    const enableLocalReminders=async()=>{if(!('Notification' in window)){setNotice('Este navegador no admite notificaci...
+109 |  ...mall></section><section className="panel"><div className="section-head"><div><h2>Recordatorios de cobro</h2><p cla...
+    |                                                                 ^
+110 |   }
+111 |  if(page==='admin'&&!isAdmin&&(session?.user?.email||'').toLowerCase()==='akiriguya@gmail.com')content=<><Head title="...
+[31m
+    at failureErrorWithLog (/home/runner/work/KOBROS/KOBROS/node_modules/esbuild/lib/main.js:1752:15)
+    at /home/runner/work/KOBROS/KOBROS/node_modules/esbuild/lib/main.js:1019:50
+    at responseCallbacks.<computed> (/home/runner/work/KOBROS/KOBROS/node_modules/esbuild/lib/main.js:886:9)
+    at handleIncomingPacket (/home/runner/work/KOBROS/KOBROS/node_modules/esbuild/lib/main.js:941:12)
+    at Socket.readFromStdout (/home/runner/work/KOBROS/KOBROS/node_modules/esbuild/lib/main.js:864:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)[39m
+BUILD_EXIT_CODE=1
